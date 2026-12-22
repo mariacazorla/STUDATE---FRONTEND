@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '@nanostores/react';
-import { $user, authService, tokens } from '@studate/shared';
+import { $user, tokens } from '@studate/shared';
 import { Tabs } from 'expo-router';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Boton, Tarjeta } from '@/components/ui';
+import { cerrarSesion } from '@/config/notificaciones';
 import { estilos } from '@/theme/estilos';
 
 // Las pestañas de la app del estudiante: La Orla, Mis Dates y Mi perfil, igual que las de abajo de la
@@ -22,7 +23,7 @@ export default function TabsLayout() {
           <Text style={estilos.et}>Backoffice</Text>
           <Text style={estilos.t2}>El backoffice es solo para la web.</Text>
           <Text style={estilos.sua}>Entra desde el navegador con tu cuenta de admin. La app del móvil es la del estudiante.</Text>
-          <Boton texto="Cerrar sesión" tipo="secundario" onPress={() => authService.logout()} />
+          <Boton texto="Cerrar sesión" tipo="secundario" onPress={() => cerrarSesion()} />
         </Tarjeta>
       </SafeAreaView>
     );

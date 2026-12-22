@@ -8,6 +8,7 @@
     "scheme": "studate",
     "userInterfaceStyle": "light",
     "android": {
+      "package": "edu.upc.studate",
       "adaptiveIcon": {
         "backgroundColor": "#FFF0F6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -40,10 +41,17 @@
         }
       ],
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "miguel222444s-team",
+    "extra": {
+      "eas": {
+        "projectId": "4c7a518a-01e6-4514-9f1c-9ec6bef7026e"
+      }
     }
   }
 }

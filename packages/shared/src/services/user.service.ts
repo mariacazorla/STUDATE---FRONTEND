@@ -23,6 +23,14 @@ export const userService = {
       (res) => res.user,
     ),
 
+  /** PUT /users/me/push-token: guarda el token push del móvil para que la API pueda avisar (por ejemplo, de un match) */
+  savePushToken: (token: string) =>
+    request<void>('/users/me/push-token', { method: 'PUT', body: JSON.stringify({ token }) }),
+
+  /** DELETE /users/me/push-token: quita el token push del móvil, al cerrar sesión */
+  removePushToken: (token: string) =>
+    request<void>('/users/me/push-token', { method: 'DELETE', body: JSON.stringify({ token }) }),
+
   /** GET /users/directory: los demás estudiantes activos (cualquier usuario con sesión) */
   getDirectory: (signal?: AbortSignal) =>
     request<{ users: DirectoryUser[] }>('/users/directory', { signal }).then((res) => res.users),

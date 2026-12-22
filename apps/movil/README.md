@@ -53,6 +53,20 @@ memoria, como en la web. Al cerrar sesión se borra el refresh token guardado.
 
 En el navegador no hay almacén cifrado y se usa `localStorage`, solo para desarrollo.
 
+## Notificaciones push
+
+Cuando alguien te devuelve el A+ en La Orla te llega un aviso al móvil ("¡Tienes un match!"), aunque la app
+esté cerrada. Al tocarlo se abre el chat de ese Date. Está en `src/config/notificaciones.ts` y en `src/app/_layout.tsx`:
+
+- Al entrar, la app pide permiso para las notificaciones, saca el token push del móvil y se lo manda a la API
+  (`PUT /users/me/push-token`). Al cerrar sesión lo quita (`DELETE`), para que a ese móvil no le lleguen los avisos de otra cuenta.
+- En Expo Go el token es de Expo y la API envía el aviso por el servicio de push de Expo. Hace falta el
+  `projectId` del proyecto de Expo (`extra.eas.projectId` en `app.json`) y haber hecho `npx expo login` con la misma cuenta que Expo Go.
+- En Android con la app compilada el token es de Firebase Cloud Messaging (FCM) y la API envía directamente por FCM.
+  Para compilarla hace falta el `google-services.json` del proyecto de Firebase (paquete `edu.upc.studate`): no está en el
+  repo, su ruta se pone en `GOOGLE_SERVICES_JSON` del `.env` y la añade `app.config.js`.
+- En el navegador no hay notificaciones push: la app simplemente no las pide.
+
 ## Qué hay
 
 ```
@@ -63,7 +77,7 @@ src/
     (tabs)/              Las tres pestañas: orla, dates (lista y [dateId], el chat) y perfil
   components/          ui (botón, tarjeta, chip, campo, avatar, vacío), ExpedienteCard (el gesto), Seguridad
   hooks/               useChat (el socket mientras la pantalla está abierta) y useNow (el reloj)
-  config/              environment (la URL de la API) y sesion (dónde se guarda el refresh token)
+  config/              environment (la URL de la API), sesion (dónde se guarda el refresh token) y notificaciones (push)
   theme/               estilos comunes con los tokens
 ```
 

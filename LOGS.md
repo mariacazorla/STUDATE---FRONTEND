@@ -664,3 +664,14 @@ La bitácora del Seminario 7, de donde viene este código, se conserva en el tag
 - Validación ejecutada: tipos y lint en verde; en el navegador (`expo start --web` contra una API local) se eligió un PNG de 1024 px y 800 KB
   y quedó un JPEG de 640 px y 33 KB, se guardó, aparecía tras recargar y "Quitar foto" volvió a las iniciales. La galería y la cámara reales
   se prueban en el teléfono.
+
+### 2026-12-22 · Notificaciones push en el móvil (`feat/notificaciones-push`)
+
+- La app del móvil pide permiso para las notificaciones al entrar y manda su token push a la API con `userService.savePushToken`.
+  Al cerrar sesión (pestañas y perfil) lo quita con `removePushToken` antes del logout.
+- En Expo Go se usa el token de Expo; en Android con la app compilada, el de FCM (`getDevicePushTokenAsync`), que necesita el
+  `google-services.json` de Firebase. Ese fichero no se sube: lo añade `app.config.js` desde `GOOGLE_SERVICES_JSON`.
+- Al tocar el aviso de un match se abre el chat del Date (`useLastNotificationResponse` en el layout), también con la app cerrada.
+- Probado en un iPhone con Expo Go: el aviso llega con el móvil bloqueado y al tocarlo se abre el chat del Date con quien has hecho match.
+  En Android no se ha probado (no había móvil ni emulador con el SDK instalado).
+- La card con los escenarios en Gherkin es la H14 (issue #17 de STUDUDATE---BACKEND).

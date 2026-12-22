@@ -1,11 +1,13 @@
 import { useStore } from '@nanostores/react';
 import { $user, authService, configureHttp, tokens } from '@studate/shared';
+import * as Notifications from 'expo-notifications';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { environment } from '@/config/environment';
+import { activarNotificaciones } from '@/config/notificaciones';
 import { sesionStore } from '@/config/sesion';
 
 // El cliente HTTP es compartido con la web, así que la app le dice cómo es su plataforma: la URL de la
@@ -43,6 +45,26 @@ export default function RootLayout() {
       router.replace('/orla');
     }
   }, [listo, user, segments, router]);
+
+  // Con sesión, se activan las notificaciones push: permiso, token de Expo y envío a la API.
+  // Depende del _id y no del objeto entero, para no repetirlo cada vez que se edita el perfil
+  useEffect(() => {
+    if (user?._id) {
+      activarNotificaciones();
+    }
+  }, [user?._id]);
+
+  // Al tocar el aviso de un match (también con la app cerrada), se abre el chat de ese Date.
+  // Se espera a tener la sesión recuperada; después se borra la respuesta para no volver a abrirlo
+  const respuesta = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    const datos = respuesta?.notification.request.content.data;
+    if (!listo || !user || datos?.type !== 'match' || typeof datos.dateId !== 'string') {
+      return;
+    }
+    router.push(`/dates/${datos.dateId}`);
+    Notifications.clearLastNotificationResponse();
+  }, [listo, user, respuesta, router]);
 
   if (!listo) {
     return (

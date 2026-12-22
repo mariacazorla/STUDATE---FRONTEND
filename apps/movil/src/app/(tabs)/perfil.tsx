@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '@nanostores/react';
-import { $user, DEGREES, MAX_TRUSTED_CONTACTS, authService, refreshMe, tokens, userService } from '@studate/shared';
+import { $user, DEGREES, MAX_TRUSTED_CONTACTS, refreshMe, tokens, userService } from '@studate/shared';
 import type { TrustedContact, UpdateMyProfile } from '@studate/shared';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar, Boton, Campo, Tarjeta } from '@/components/ui';
+import { cerrarSesion } from '@/config/notificaciones';
 import { estilos } from '@/theme/estilos';
 import { elegirFoto } from '@/utils/elegir-foto';
 import type { OrigenFoto } from '@/utils/elegir-foto';
@@ -113,7 +114,7 @@ export default function Perfil() {
       <ScrollView contentContainerStyle={estilos.cuerpo} keyboardShouldPersistTaps="handled">
         <View style={[estilos.fila, { justifyContent: 'space-between' }]}>
           <Text style={estilos.t1}>Mi perfil</Text>
-          <Boton texto="Cerrar sesión" tipo="secundario" onPress={() => authService.logout()} style={{ minHeight: 38, paddingHorizontal: 14 }} />
+          <Boton texto="Cerrar sesión" tipo="secundario" onPress={() => cerrarSesion()} style={{ minHeight: 38, paddingHorizontal: 14 }} />
         </View>
 
         {loading && <View style={styles.esqueleto} />}
